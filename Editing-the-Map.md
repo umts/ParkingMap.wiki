@@ -7,36 +7,47 @@ This project uses JavaScript and SVG images. The application itself uses the [Go
 * **map-print.css** - Used when printing a map (hides buttons and things)
 
 ### Layers
-* Open [all.svg](https://github.com/umts/ParkingMap/blob/gh-pages/all.svg)
 * **Add a layer**
-  * Create a new \<g> tag inside of the \<svg> tag for the layer, give this \<g> tag the class **layer** and an id to use within the **googlemap.html** file
-  * Place all of the layer content inside of this \<g> tag
-  * In **googlemap.html** add an \<input> element to correspond to this new layer, give it the same id as the one you gave to the **layer** \<g> tag, and give it the attribute **onclick="updateLayer(this);"**
+  * In [all.svg](https://github.com/umts/ParkingMap/blob/gh-pages/all.svg)
+    * Create a new `<g>` tag inside of the `<svg` tag and after the `<g id="defs"` to hold the layer
+    * Give this `<g>` tag the class **layer** and a unique and useful id (coloredlayer, numberlayer, etc)
+    * Place all of the required layer content inside of this `<g>` tag
+  * In [index.html](https://github.com/umts/ParkingMap/blob/gh-pages/index.html#L75)
+    * Add an `<li>` element to correspond to this new layer, based off of the existing inputs and nested appropriately
+    * Make sure to give the `<li>` element the **parentCheckBox** class if it has children inputs, and the **childCheckBox** class if it is a child of a parent input
+    * Give the `<li>` the same id as the one you gave to the **layer** `<g>` tag previously
+    * Set **onclick="updateLayer(this);"** in the `<li>` element
 * **Remove a layer**
-  * Delete the **layer** \<g> tag that corresponds to the layer you want to remove
-  * In **googlemap.html** delete the \<input> element that corresponds to the layer
+  * In [all.svg](https://github.com/umts/ParkingMap/blob/gh-pages/all.svg)
+    * Delete the **layer** `<g>` tag that corresponds to the layer you want to remove
+  * In [index.html](https://github.com/umts/ParkingMap/blob/gh-pages/index.html#L75)
+    * Delete the `<li>` element that corresponds to the layer
 * **Make a layer unusable but keep its data**
-  * In **googlemap.html** delete the \<input> element that corresponds to the layer only
-    * Since all layers are hidden on page load, this layer will not be usable until you want it to be
+  * In [index.html](https://github.com/umts/ParkingMap/blob/gh-pages/index.html#L75)
+    * Delete the `<li>` element that corresponds to the layer only (Since all layers are hidden on page load, this layer will not be usable until you want it to be)
 
 ### Icons
-* Open [all.svg](https://github.com/umts/ParkingMap/blob/gh-pages/all.svg)
 * **Add a new icon type**
-  * Within the **defs** \<g> tag, add a shape or group of shapes for the icon
-  * Give the topmost shape or \<g> tag the class **icon**, and give it an id to use for its later instances
-    * Make sure that the topmost element of the icon contains no transformations
-  * Create a new \<g> tag outside of the **defs** \<g> tag, but still within the \<svg> tag, to hold the instances of this icon. Give this \<g> tag the class **layer** and an id to use within the **googlemap.html** file
-  * In **googlemap.html** add an \<input> element to correspond to this new icon layer, give it the same id as the one you gave to the **layer** \<g> tag, and give it the attribute **onclick="updateLayer(this);"**
+  * In Open [all.svg](https://github.com/umts/ParkingMap/blob/gh-pages/all.svg)
+    * Within the `<g id="defs">` tag, add a shape, group of shapes, or image for the icon
+      * If using an image, follow the format of the other images and place the linked file in the root folder
+    * Ensure the topmost tag for your icon has the class **icon** and give it a unique and useful id (iconmotorcycle, iconhandicapped, etc)
+    * Make sure that the topmost element of the icon contains no transformations and is centered on the top left corner (ex: `width="36" height="36" y="-18" x="-18"`)
+    * Create a new layer as above to hold instances of this icon
 * **Add a new instance of an icon**
-  * Locate the \<g> tag you wish to add an icon instance to
-  * Within this \<g> tag, create a \<use> element for each instance of the icon you need, and use the **xlink:href='#id'** attribute (replacing 'id' with your id) to link it to the proper icon
+  * In [all.svg](https://github.com/umts/ParkingMap/blob/gh-pages/all.svg)
+    * Locate the `<g>` tag for the layer you wish to add an icon instance to
+    * Within this `<g>` tag, create a `<use>` tag for each instance of the icon you need, and use the **xlink:href='#id'** attribute (replacing 'id' with your id) to link it to the proper icon
+    * If using inkscape, you can easily clone an existing instance of the icon and move it to the correct location, just make sure it stayed in the correct `<g>` tag
 * **Remove an icon type**
-  * Within the **defs** \<g> tag, remove the shape or group which correspond to the icon
-  * Outside of the **defs** \<g> tag, remove the **layer** \<g> tag containing all **use** elements that reference this icon
-  * In **googlemap.html** remove the \<input> element corresponding to this icon
+  * In [all.svg](https://github.com/umts/ParkingMap/blob/gh-pages/all.svg)
+    * Within the `<g id="defs">` tag, remove the shape, group, or image which corresponds to the icon
+    * Remove the layer corresponding to this icon as above
 * **Remove an instance of an icon**
-  * Locate the **layer** \<g> tag which holds all instances of the icon
-  * Delete the \<use> element corresponding to the icon instance you want deleted
+  * In [all.svg](https://github.com/umts/ParkingMap/blob/gh-pages/all.svg)
+    * Locate the **layer** `<g>` tag which holds all instances of the icon
+    * Delete the `<use>` element corresponding to the icon instance you want deleted
+    * If using inkscape this can easily be done by selecting the appropriate instance and just hitting delete
 
 ### Lots
 * Open [all.svg](https://github.com/umts/ParkingMap/blob/gh-pages/all.svg)
