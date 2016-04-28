@@ -71,7 +71,7 @@ This project uses JavaScript and SVG images. The application itself uses the [Go
 * **Add a new building**
   * In [map.js initialize()](https://github.com/umts/ParkingMap/blob/gh-pages/javascripts/map.js#L276)
     * Add the building to the **buildings** array with its name and latitude-longitude location
-    * Format: **buildings.push({name: "building name", location: new google.maps.LatLng(lat_val, long_val)})**
+    * Format: `buildings.push({name: "building name", location: new google.maps.LatLng(lat_val, long_val)})`
     * If you do not have the latitude-longitude values of a building:
       * Add the building to the **unknownBuildings** array
       * Format: `unknownBuildings.push({name: "building name", location: "address, city, state"}`
