@@ -1,13 +1,10 @@
 # Google Maps
-This project is based off of JavaScript and SVG. The application itself uses the [Google Maps JavaScript API v3](https://developers.google.com/maps/documentation/javascript/) with an SVG image file containing all layers (lots and icons). [Inkscape](https://inkscape.org/) is recommended as a visual interface to the SVG file, make sure to save as **Optimized SVG** when using it.
+This project uses JavaScript and SVG images. The application itself uses the [Google Maps JavaScript API v3](https://developers.google.com/maps/documentation/javascript/) with an SVG image file containing all layers (lots and icons). [Inkscape](https://inkscape.org/) is recommended as a visual interface to the SVG file, make sure to save as **Optimized SVG** when using it.
 
-### File Locations
-wwwroot/images/maps/googlemap.html  
-wwwroot/images/maps/all.svg  
-wwwroot/javascript/map.js  
-wwwroot/stylesheets/map.css  
-wwwroot/stylesheets/map-mobile.css  
-wwwroot/stylesheets/map-print.css  
+### Stylesheets
+map.css - Default css loaded on most browsers
+map-mobile.css - Used when a mobile browser is detected, make sure to update both of these since there is no inheritance
+map-print.css - Used when printing a map (hides buttons and things)
 
 ### Add/Remove Layer
 * Open the **all.svg** file
