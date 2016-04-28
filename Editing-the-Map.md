@@ -28,7 +28,7 @@ This project uses JavaScript and SVG images. The application itself uses the [Go
 
 ### Icons
 * **Add a new icon type**
-  * In Open [all.svg](https://github.com/umts/ParkingMap/blob/gh-pages/all.svg)
+  * In [all.svg](https://github.com/umts/ParkingMap/blob/gh-pages/all.svg)
     * Within the `<g id="defs">` tag, add a shape, group of shapes, or image for the icon
       * If using an image, follow the format of the other images and place the linked file in the root folder
     * Ensure the topmost tag for your icon has the class **icon** and give it a unique and useful id (iconmotorcycle, iconhandicapped, etc)
@@ -50,29 +50,31 @@ This project uses JavaScript and SVG images. The application itself uses the [Go
     * If using inkscape this can easily be done by selecting the appropriate instance and just hitting delete
 
 ### Lots
-* Open [all.svg](https://github.com/umts/ParkingMap/blob/gh-pages/all.svg)
-* Locate the **layer** \<g> tag you wish to edit (red, yellow, metered, etc)
 * **Add a lot**
-  * Add an SVG shape or group with shapes that represent the lot to the **layer** \<g> tag
-  * Give the topmost element of the lot (single shape, or \<g> tag) an id of **lot#** where # is the number of the lot if it has one (this way it will be usable in the direction drop down menus)
-  * Within the **map.js initialize()** method, add the lot to the **lots** array with all relevant info
-    * Current format: **lots['lot#'] = {name: 'lot name', metered: bool, twentyFour: bool, handicapped: bool, motorcycle: bool, color: 'lot color', zoom: zoom_value}**
-    * This functionality should be moved into either the SVG file itself, or into a database table, at a later date
+  * In [all.svg](https://github.com/umts/ParkingMap/blob/gh-pages/all.svg)
+    * Add an SVG shape or group with shapes that represent the lot to the **layer** \<g> tag
+    * Give the topmost element of the lot (single shape, or \<g> tag) an id of **lot#** where # is the number of the lot if it has one (this way it will be usable in the direction drop down menus)
+    * Within the **map.js initialize()** method, add the lot to the **lots** array with all relevant info
+      * Current format: **lots['lot#'] = {name: 'lot name', metered: bool, twentyFour: bool, handicapped: bool, motorcycle: bool, color: 'lot color', zoom: zoom_value}**
+      * This functionality should be moved into either the SVG file itself, or into a database table, at a later date
 * **Remove a lot**
-  * Delete the SVG shape or group of shapes that represents the lot from the **layer** \<g> tag
-  * Delete the entry for this lot from the **lots** array in the **map.js initialize()** method
+  * In [all.svg](https://github.com/umts/ParkingMap/blob/gh-pages/all.svg)
+    * Locate the **layer** \<g> tag you wish to edit (red, yellow, metered, etc)
+    * Delete the SVG shape or group of shapes that represents the lot from the **layer** \<g> tag
+    * Delete the entry for this lot from the **lots** array in the **map.js initialize()** method
 
 ### Buildings
-* Open [map.js](https://github.com/umts/ParkingMap/blob/gh-pages/javascripts/map.js)
 * **Add a new building**
-  * Within the **initialize()** method, add the building to the **buildings** array with its name and latitude-longitude location
-    * Current format: **buildings.push({name: "building name", location: new google.maps.LatLng(lat_val, long_val)})**
-  * If you do not have the latitude-longitude values of a building:
-    * Add the building to the **unkownBuildings** array
-      * Current format: **unkownBuildings.push({name: "building name", location: "address, city, state"}**
-    * Run the **fullGeocodeByName()** or **fullGeocodeByAddress** method to let google parse the building names (if it has them) or addresses into latitude-longitude locations
-    * Once this has completed, run the **writeArray()** method to print to the console a preformatted list of the buildings to be added to the **buildings** array
-      * This is done to limit the amount of calls to Googles geolocation webservice since that has hard limits on calls/second and calls/day, and we don't want that to break in production
-    * Double check that all latitude-longitude values given are correct, if any are incorrect you can try running the other **fullGeocode** method
+  * In [map.js](https://github.com/umts/ParkingMap/blob/gh-pages/javascripts/map.js)
+    * Within the **initialize()** method, add the building to the **buildings** array with its name and latitude-longitude location
+      * Current format: **buildings.push({name: "building name", location: new google.maps.LatLng(lat_val, long_val)})**
+    * If you do not have the latitude-longitude values of a building:
+      * Add the building to the **unkownBuildings** array
+        * Current format: **unkownBuildings.push({name: "building name", location: "address, city, state"}**
+      * Run the **fullGeocodeByName()** or **fullGeocodeByAddress** method to let google parse the building names (if it has them) or addresses into latitude-longitude locations
+      * Once this has completed, run the **writeArray()** method to print to the console a preformatted list of the buildings to be added to the **buildings** array
+        * This is done to limit the amount of calls to Googles geolocation webservice since that has hard limits on calls/second and calls/day, and we don't want that to break in production
+      * Double check that all latitude-longitude values given are correct, if any are incorrect you can try running the other **fullGeocode** method
 * **Remove a building**
-  * Within the **initialize()** method, remove the entry in the **buildings** array corresponding to the building you wish to remove
+  * In [map.js](https://github.com/umts/ParkingMap/blob/gh-pages/javascripts/map.js)
+    * Within the **initialize()** method, remove the entry in the **buildings** array corresponding to the building you wish to remove
