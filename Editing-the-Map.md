@@ -52,29 +52,34 @@ This project uses JavaScript and SVG images. The application itself uses the [Go
 ### Lots
 * **Add a lot**
   * In [all.svg](https://github.com/umts/ParkingMap/blob/gh-pages/all.svg)
-    * Add an SVG shape or group with shapes that represent the lot to the **layer** \<g> tag
-    * Give the topmost element of the lot (single shape, or \<g> tag) an id of **lot#** where # is the number of the lot if it has one (this way it will be usable in the direction drop down menus)
-    * Within the **map.js initialize()** method, add the lot to the **lots** array with all relevant info
-      * Current format: **lots['lot#'] = {name: 'lot name', metered: bool, twentyFour: bool, handicapped: bool, motorcycle: bool, color: 'lot color', zoom: zoom_value}**
+    * Locate the **layer** `<g>` tag you wish to edit (redlayer, yellowlayer, etc)
+    * Add an SVG shape or group with shapes that represent the lot to the **layer** `<g>` tag
+    * Give the topmost element of the lot (single shape, or `<g>` tag) an id of **lot#** where # is the number of the lot if it has one (this way it will be usable in the direction drop down menus)
+  * In [map.js initialize()](https://github.com/umts/ParkingMap/blob/gh-pages/javascripts/map.js#L113)
+    * Add the lot to the **lots** array with all relevant info
+    * Format: `lots['lot#'] = {name: 'lot name', metered: bool, handicapped: bool, motorcycle: bool, color: 'color', zoom: zoom_value}`
+    * Zoom affects how far the map will zoom when the lot is clicked or selected from the directions tab, 16 is recommened for most lots
       * This functionality should be moved into either the SVG file itself, or into a database table, at a later date
 * **Remove a lot**
   * In [all.svg](https://github.com/umts/ParkingMap/blob/gh-pages/all.svg)
-    * Locate the **layer** \<g> tag you wish to edit (red, yellow, metered, etc)
-    * Delete the SVG shape or group of shapes that represents the lot from the **layer** \<g> tag
-    * Delete the entry for this lot from the **lots** array in the **map.js initialize()** method
+    * Locate the **layer** `<g>` tag you wish to edit (red, yellow, metered, etc)
+    * Delete the SVG shape or group of shapes that represents the lot from the **layer** `<g>` tag
+  * In [map.js initialize()](https://github.com/umts/ParkingMap/blob/gh-pages/javascripts/map.js#L113)
+    * Delete the entry for this lot from the **lots** array
 
 ### Buildings
 * **Add a new building**
-  * In [map.js](https://github.com/umts/ParkingMap/blob/gh-pages/javascripts/map.js)
-    * Within the **initialize()** method, add the building to the **buildings** array with its name and latitude-longitude location
-      * Current format: **buildings.push({name: "building name", location: new google.maps.LatLng(lat_val, long_val)})**
+  * In [map.js initialize()](https://github.com/umts/ParkingMap/blob/gh-pages/javascripts/map.js#L276)
+    * Add the building to the **buildings** array with its name and latitude-longitude location
+    * Format: **buildings.push({name: "building name", location: new google.maps.LatLng(lat_val, long_val)})**
     * If you do not have the latitude-longitude values of a building:
-      * Add the building to the **unkownBuildings** array
-        * Current format: **unkownBuildings.push({name: "building name", location: "address, city, state"}**
-      * Run the **fullGeocodeByName()** or **fullGeocodeByAddress** method to let google parse the building names (if it has them) or addresses into latitude-longitude locations
-      * Once this has completed, run the **writeArray()** method to print to the console a preformatted list of the buildings to be added to the **buildings** array
+      * Add the building to the **unknownBuildings** array
+      * Format: `unknownBuildings.push({name: "building name", location: "address, city, state"}`
+      * Run the `fullGeocodeByName()` or `fullGeocodeByAddress` method to let google parse the building names (if it has them) or addresses into latitude-longitude locations
+      * Once this has completed, run the `writeArray()` method to print to the console a preformatted list of the buildings to be added to the **buildings** array
         * This is done to limit the amount of calls to Googles geolocation webservice since that has hard limits on calls/second and calls/day, and we don't want that to break in production
-      * Double check that all latitude-longitude values given are correct, if any are incorrect you can try running the other **fullGeocode** method
+      * Double check that all latitude-longitude values given are correct, if any are incorrect you can try running the other `fullGeocode` method
+      * Remove the building from the **unknownBuildings** array after you are done
 * **Remove a building**
-  * In [map.js](https://github.com/umts/ParkingMap/blob/gh-pages/javascripts/map.js)
-    * Within the **initialize()** method, remove the entry in the **buildings** array corresponding to the building you wish to remove
+  * In [map.js initialize()](https://github.com/umts/ParkingMap/blob/gh-pages/javascripts/map.js#L276)
+    * Remove the entry in the **buildings** array corresponding to the building you wish to remove
