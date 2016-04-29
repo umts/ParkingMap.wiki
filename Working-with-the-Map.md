@@ -1,4 +1,7 @@
-This project uses JavaScript and SVG images. The application itself uses the [Google Maps JavaScript API v3](https://developers.google.com/maps/documentation/javascript/) with an SVG image file containing all layers (lots and icons). [Inkscape](https://inkscape.org/) is recommended as a visual interface to the SVG file, make sure to save as **Optimized SVG** when using it.
+This project uses JavaScript and SVG images. The application itself uses the [Google Maps JavaScript API v3](https://developers.google.com/maps/documentation/javascript/) with an SVG image file containing all layers (lots and icons).
+* [Inkscape](https://inkscape.org/) is recommended as a visual interface to the SVG file
+  * Make sure to save as **Optimized SVG** when using it
+  * Double check that all image links are still relative `<image id="iconmotorcycle" width="36" xlink:href="iconmotorcycle.svg" height="36" y="-18" x="-18" class="icon"/>`. Inkscape likes to convert these to absolute paths when saving
 
 ### Stylesheets
 * **map.css** - Default css loaded on most browsers
