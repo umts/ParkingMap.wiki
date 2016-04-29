@@ -1,4 +1,5 @@
 This project uses JavaScript and SVG images. The application itself uses the [Google Maps JavaScript API v3](https://developers.google.com/maps/documentation/javascript/) with an SVG image file containing all layers (lots and icons).
+* In [all.svg](https://github.com/umts/ParkingMap/blob/gh-pages/all.svg) there is a commented out `<g>` tag which links to a screencap from google maps that you can enable when positioning items. Make sure to disable it again before merging back to the umts repo
 * [Inkscape](https://inkscape.org/) is recommended as a visual interface to the SVG file
   * Make sure to save as **Optimized SVG** when using it
   * Double check that all image links are still relative `<image id="iconmotorcycle" width="36" xlink:href="iconmotorcycle.svg" height="36" y="-18" x="-18" class="icon"/>`. Inkscape likes to convert these to absolute paths when saving
@@ -62,6 +63,17 @@ This project uses JavaScript and SVG images. The application itself uses the [Go
     * Format: `lots['lot#'] = {name: 'lot name', metered: bool, handicapped: bool, motorcycle: bool, color: 'color', zoom: zoom_value}`
     * Zoom affects how far the map will zoom when the lot is clicked or selected from the directions tab, 16 is recommened for most lots
       * This functionality should be moved into either the SVG file itself, or into a database table, at a later date
+* **Centering a lot**
+  * By default, when selecting a lot from the directions tab the map will use the center of the shape or group
+  * This can be changed by adding a path in the lots `<g>` tag with the class **center**. Doing so will cause the center of this path to be used, generally you want to place this inside one of the sublots to treat it as the main lot
+  * Ex:
+```
+    <g id="lot32" class="lot">
+      <path id="path278" d="m1724.5,3155.7,133.7-38.784,36.876,112.41-132.93,42.644z"/>
+      <path id="path280" d="m1681.5,3166.7,43.31,133.26-37.647,13.659-89.62-51.973-20.323-64.299z"/>
+      <path id="path282" class="center" fill="#e9afaf" transform="translate(-4,-6)" d="m1820.5,3184.4a12.486,12.486,0,1,1,-24.971,0,12.486,12.486,0,1,1,24.971,0z"/>
+     </g>
+```
 * **Remove a lot**
   * In [all.svg](https://github.com/umts/ParkingMap/blob/gh-pages/all.svg)
     * Locate the **layer** `<g>` tag you wish to edit (red, yellow, metered, etc)
