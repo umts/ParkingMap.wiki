@@ -1,4 +1,3 @@
-# Google Maps
 This project uses JavaScript and SVG images. The application itself uses the [Google Maps JavaScript API v3](https://developers.google.com/maps/documentation/javascript/) with an SVG image file containing all layers (lots and icons). [Inkscape](https://inkscape.org/) is recommended as a visual interface to the SVG file, make sure to save as **Optimized SVG** when using it.
 
 ### Stylesheets
